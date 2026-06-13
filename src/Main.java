@@ -7,7 +7,7 @@ public class Main {
         // Значение должно быть в диапазоне от 1 до 7
         int firstFriday = 3; // Пример: первая пятница — 3‑е число
 
-      /*  //Задание- 1
+        //Задание- 1
         for (int day = 1; day <= 31; day++) {
             // Проверяем, является ли текущий день пятницей:
             // разница между текущим днём и первой пятницей должна делиться на 7 без остатка,
@@ -16,7 +16,7 @@ public class Main {
                 // Выводим напоминание для каждой найденной пятницы в требуемом формате
                 System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
             }
-            }
+        }
 
 
         //Задание 2 - версия do-while
@@ -33,8 +33,7 @@ public class Main {
         } while (DistanceTraveled < FullDistance);
 
 
-
-      //Задание 2 - версия for
+        //Задание 2 - версия for
         int FullDistanceFor = 42195; // Общая дистанция марафона в метрах
         int CheckPointFor = 500;  // Интервал контрольных точек в метрах
 
@@ -49,7 +48,7 @@ public class Main {
         Scanner scanner1 = new Scanner(System.in);
 
         System.out.print("Введите сумму для оплаты парковки (в рублях): ");
-        int budget = scanner.nextInt();
+        int budget = scanner1.nextInt();
 
         int Day = 0;      // Счет дней
         int daysCount = 0;     // Количество дней, на которые хватит бюджета
@@ -70,75 +69,77 @@ public class Main {
                 break;
             }
 
-        System.out.println("На введённую сумму вы можете оставить автомобиль на " + daysCount + " дней.");
+            System.out.println("На введённую сумму вы можете оставить автомобиль на " + daysCount + " дней.");
 
 
-        //Задание 3 - Версия for
-        Scanner scanner2 = new Scanner(System.in);
+            //Задание 3 - Версия for
+            Scanner scanner2 = new Scanner(System.in);
 
-        System.out.print("Введите сумму для оплаты парковки (в рублях): ");
-        int budgetFor = scanner.nextInt();
+            System.out.print("Введите сумму для оплаты парковки (в рублях): ");
+            int budgetFor = scanner2.nextInt();
 
-        int dayFor = 0;  // Количество дней, на которые хватит бюджета
-        int Spent = 0;      // Потраченная сумма
+            int dayFor = 0;  // Количество дней, на которые хватит бюджета
+            int Spent = 0;      // Потраченная сумма
 
-        // Цикл по дням — теоретически может быть много дней, пока не исчерпаем бюджет
-        for (int day = 1; ; day++) {
-            // Пятый день бесплатный — пропускаем вычет
-            if (day % 5 == 0) {
-                dayFor++;
-                continue;
+            // Цикл по дням — теоретически может быть много дней, пока не исчерпаем бюджет
+            for (int day = 1; ; day++) {
+                // Пятый день бесплатный — пропускаем вычет
+                if (day % 5 == 0) {
+                    dayFor++;
+                    continue;
+                }
+
+                // Проверяем, хватает ли денег на ещё один платный день
+                if (Spent + 100 <= budgetFor) {
+                    Spent += 100;
+                    dayFor++;
+                } else {
+                    break;  // Если не хватает, выходим из цикла
+                }
             }
-
-            // Проверяем, хватает ли денег на ещё один платный день
-            if (Spent + 100 <= budgetFor) {
-                Spent += 100;
-                dayFor++;
-            } else {
-                break;  // Если не хватает, выходим из цикла
-            }
-        }
-       System.out.println("На введённую сумму вы можете оставить автомобиль на " + dayFor + " дней.");
-         scanner.close();
+            System.out.println("На введённую сумму вы можете оставить автомобиль на " + dayFor + " дней.");
+            scanner2.close();
 
 
+            //Задание 4
 
-    //Задание 4
+            int month = 0;
+            int total = 0;
 
-        int month = 0 ;
-        int total = 0 ;
-
-        do {if (total == 12000000){
-            break;
-        }
-            month = month++;
-            total = total + 15000;
-            System.out.println("Месяц = " + month + "Сумма накоплений на текущий месяц= " + total);
-        } while (month % 6 == 0); {
-            float procent = (total / 7) * 100;
-            System.out.println("Поздравляю вы достигли 120000");
-        }
-*/
-
-        //Задание 5
-
-        int charge = 20; // текущий уровень заряда (начинается с 20%);
-        int minute = 0;  // счетчик времени зарядки
-        int overhets = 0; // Колличество перегревов
-
-        while (charge < 100) { //Условие при котором процесс зарядки продолжается
-            minute = minute + 1; // отчет времени
-            charge = charge + 2; //проценты зарядки
-            if (minute % 10 == 0) //
+            do {
+                if (total == 12000000) {
+                    break;
+                }
+                month = month++;
+                total = total + 15000;
+                System.out.println("Месяц = " + month + "Сумма накоплений на текущий месяц= " + total);
+            } while (month % 6 == 0);
             {
-                overhets++; //подсчет перегревов
-                minute = minute + 2; //Добавление 2х минут при перегреве к общему времени
-                System.out.println("Процесс зарядки остановлен на 2 минуты");
-                continue;
-            }else if (overhets == 3) {
-                System.out.println("Зарядка прекращена. Текущий заряд:" + charge + "%");
-                System.out.println("Времени понадобилось " + minute);
-                break;
+                float procent = (total / 7) * 100;
+                System.out.println("Поздравляю вы достигли 120000");
+            }
+
+
+            //Задание 5
+
+            int charge = 20; // текущий уровень заряда (начинается с 20%);
+            int minute = 0;  // счетчик времени зарядки
+            int overhets = 0; // Колличество перегревов
+
+            while (charge < 100) { //Условие при котором процесс зарядки продолжается
+                minute = minute + 1; // отчет времени
+                charge = charge + 2; //проценты зарядки
+                if (minute % 10 == 0) //
+                {
+                    overhets++; //подсчет перегревов
+                    minute = minute + 2; //Добавление 2х минут при перегреве к общему времени
+                    System.out.println("Процесс зарядки остановлен на 2 минуты");
+                    continue;
+                } else if (overhets == 3) {
+                    System.out.println("Зарядка прекращена. Текущий заряд:" + charge + "%");
+                    System.out.println("Времени понадобилось " + minute);
+                    break;
+                }
             }
         }
     }
