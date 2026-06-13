@@ -126,6 +126,7 @@ public class Main {
             int minute = 0;  // счетчик времени зарядки
             int overhets = 0; // Колличество перегревов
 
+
             while (charge < 100) { //Условие при котором процесс зарядки продолжается
                 minute = minute + 1; // отчет времени
                 charge = charge + 2; //проценты зарядки
